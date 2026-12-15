@@ -21,7 +21,7 @@ p_3(K)=\lim_{N\to\infty}\frac{\log Z_N(K)}{N^3}.
 ```
 
 Each term of the series uses two angles. At index $n$, set $L=n+1$,
-$T_n=\{0,\ldots,n\}^3$ with coordinates taken modulo $L$, and
+$T_n=\lbrace 0,\ldots,n\rbrace^3$ with coordinates taken modulo $L$, and
 $r_n=1-1/(2n)$. For $v=(v_1,v_2,v_3)$ define
 
 ```math
