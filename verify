@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
+lake env lean --version
+# lakefile.toml passes --trust=0 and -DwarningAsError=true to each project module.
+lake build
+if grep -En 'sorry|admit|unsafe|partial|native_decide|axiom|constant|macro|elab|implemented_by|extern' Cubic.lean Cubic/*.lean; then
+  echo "Inspect the source matches above." >&2
+  exit 1
+else
+  test "$?" = 1
+  echo "No flagged terms in the Lean sources."
+fi
+lake env lean --trust=0 -DwarningAsError=true --stdin <<'LEAN'
+import Cubic
+open Cubic
+#check Cubic.periodicPressure
+#check Cubic.spinSum
+#check Cubic.pressure
+#check Cubic.coefficient
+#check Cubic.pressure_formula
+#check Cubic.two_angle_limit
+#check Cubic.angular_sign
+#check Cubic.polynomial_degree
+#check Cubic.coefficient_bound
+#check Cubic.uniform_series
+#check Cubic.uniform_absolute
+#check Cubic.first_terms
+#check Cubic.free_periodic_bound
+#check Cubic.free_limit
+#print axioms Cubic.spinSum_eq
+#print axioms Cubic.periodic_eq
+#print axioms Cubic.marked_deriv
+#print axioms Cubic.mag_deriv
+#print axioms Cubic.inner_eq
+#print axioms Cubic.ratio_eq
+#print axioms Cubic.phi_ne
+#print axioms Cubic.spectrum_of_polynomial
+#print axioms Cubic.has_spectrum
+#print axioms Cubic.Spectrum.expansion
+#print axioms Cubic.Spectrum.logarithm
+#print axioms Cubic.Spectrum.moments_le
+#print axioms Cubic.Spectrum.nonneg
+#print axioms Cubic.has_moments
+#print axioms Cubic.FilterProof.outer_eq
+#print axioms Cubic.FilterProof.triangle_bound
+#print axioms Cubic.filter_eval
+#print axioms Cubic.angular_eq
+#print axioms Cubic.denominator
+#print axioms Cubic.kernel_nonneg
+#print axioms Cubic.damped_bound
+#print axioms Cubic.cesaro
+#print axioms Cubic.w_tail
+#print axioms Cubic.tendsto_tail
+#print axioms Cubic.endpoint
+#print axioms Cubic.Locality.expect_flip
+#print axioms Cubic.Locality.order_mag
+#print axioms Cubic.local_moments
+#print axioms Cubic.stabilized
+#print axioms Cubic.torus_truncation
+#print axioms Cubic.torus_error
+#print axioms Cubic.term_bound
+#print axioms Cubic.series_summable
+#print axioms Cubic.truncation
+#print axioms Cubic.uniform_series
+#print axioms Cubic.pressure_limit
+#print axioms Cubic.coefficient_bound
+#print axioms Cubic.coefficient_polynomial
+#print axioms Cubic.pressure_formula
+#print axioms Cubic.two_angle_limit
+#print axioms Cubic.angular_sign
+#print axioms Cubic.polynomial_degree
+#print axioms Cubic.uniform_absolute
+#print axioms Cubic.First.first_two_moments
+#print axioms Cubic.first_terms
+#print axioms Cubic.wrapping_count
+#print axioms Cubic.free_periodic_bound
+#print axioms Cubic.free_limit
+LEAN

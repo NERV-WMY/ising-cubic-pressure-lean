@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=25mm,bottom=25mm,headheight=14pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The zero-field simple-cubic Ising pressure},pdfauthor={WMY's note},
+ pdfsubject={A uniformly convergent polynomial series with an explicit error bound}}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{bluegray}{HTML}{486275}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{rulegray}{HTML}{A2C4C0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}ISING\quad /\quad SIMPLE CUBIC}
+\fancyhead[R]{\sffamily\small\color{ink}WMY\textquotesingle s note}
+\fancyfoot[L]{\sffamily\small\color{bluegray}The zero-field simple-cubic Ising pressure}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage\enspace/\enspace7}
+\renewcommand{\headrule}{\color{rulegray}\hrule height .5pt}
+\renewcommand{\footrule}{\color{rulegray}\hrule height .5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\topic}[1]{{\fontsize{23}{26}\selectfont\bfseries #1\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}\fontsize{13}{15}\selectfont #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\panel}[1]{\begingroup\setlength{\fboxsep}{9pt}\par\noindent
+\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+#1\end{minipage}}\par\endgroup}
+\begin{document}
+\color{ink}
+\fontsize{11.65}{15.0}\selectfont
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+
+\pdfbookmark[1]{Pressure series}{result}
+\topic{The zero-field simple-cubic Ising pressure}
+On the periodic cube \(\Lambda_N=(\mathbb Z/N\mathbb Z)^3\), \(N\ge3\), let each spin be \(+1\) or \(-1\). For finite dimensionless coupling \(K\ge0\) and zero field, count each bond once by setting
+\[
+  Z_N(K)=\sum_{\sigma\in\{-1,1\}^{\Lambda_N}}
+  \exp\!\left(K\sum_{v\in\Lambda_N}\sum_{d=1}^{3}\sigma_v\sigma_{v+e_d}\right).
+\]
+
+\panel{\[
+ \displaystyle p_3(K)=\lim_{N\to\infty}\frac{\log Z_N}{N^3}
+ =3K+\sum_{n=2}^\infty\frac{3\big(1-B_n(K)\big)}{2(n-1)(n+2)} .
+ \tag{1}
+\]
+Each \(B_n\) is a polynomial of degree at most \(3(n-1)\) in \(u=e^{-4K}\) and takes values in \([0,2]\). Its evaluation uses just two scalar angles. No root locations are inputs.}
+
+\subhead{1. Explicit terms}
+At index \(n\), set \(L=n+1\), \(T=\{0,\ldots,L-1\}^3\), \(q=e^{-2K}\), \(s=\sqrt{1-q^2}\).
+Use coordinates modulo \(L\) with representatives \(0,\ldots,L-1\) and unit vectors \(e_d\).
+For \(v=(v_1,v_2,v_3)\in T\), define
+\[
+ \begin{aligned}
+ b(v,d)&=3(v_1+Lv_2+L^2v_3)+d-1,\\
+ D_v(\theta)&=\prod_{d=1}^3
+ (q+s\,e^{i2^{b(v,d)}\theta})
+ (q+s\,e^{-i2^{b(v-e_d,d)}\theta}).
+ \end{aligned}\tag{2}
+\]
+Set \(r_n=1-1/(2n)\) and \(z=r_n e^{it}\) in the following integrals.
+\[
+ \begin{aligned}
+ W_n(t)&=1+2\sum_{k=1}^{n-1}\frac{(n-k)(n+1-k)}{n(n+1)}\,r_n^{-k}\cos(kt),\\[4pt]
+ B_n(K)&=\int_0^{2\pi}W_n(t)\operatorname{Re}\left(
+ \frac{\displaystyle\int_0^{2\pi}(1-zD_0(\theta))\prod_{v\in T\setminus\{0\}}
+ (1+zD_v(\theta))\,d\theta}
+ {\displaystyle\int_0^{2\pi}\prod_{v\in T}(1+zD_v(\theta))\,d\theta}
+ \right)\frac{dt}{2\pi}.
+ \end{aligned}\tag{3}
+\]
+The denominator is nonzero. Take the real part after division. The outer integrand is nonnegative. The complex variable \(z\) is auxiliary and the physical field is zero.
+
+\subhead{Uniform error}
+Write \(S_M\) for (1) through index \(M\ge1\). The series converges absolutely and uniformly, with
+\[
+ \boxed{\displaystyle |p_3(K)-S_M(K)|\le T_M
+ =\frac12\left(\frac1M+\frac1{M+1}+\frac1{M+2}\right).}\tag{4}
+\]
+For example, the first two polynomials and their combined approximation are
+\[
+ \begin{aligned}
+ B_2&=1-\tfrac23u^3,\qquad B_3=1-u^3-2u^5+\tfrac73u^6,\\
+ S_3&=3K+\tfrac25u^3+\tfrac3{10}u^5-\tfrac7{20}u^6.
+ \end{aligned}\tag{5}
+\]
+The bound controls truncation with exact integration. The largest frequency in (2) is \(2^{3L^3-1}\). Section 7 gives a smaller finite evaluation. The series does not locate the thermal singularity or justify termwise temperature differentiation.
+
+\newpage
+\fontsize{11.2}{14.0}\selectfont
+\pdfbookmark[1]{2. The finite polynomial and its zeros}{sec2}
+\topic{2. The finite polynomial and its zeros}
+Use \(V=N^3\) and define a polynomial for the proof by
+\[
+ \Phi_N(z)=\sum_{A\subseteq(\mathbb Z/N\mathbb Z)^3}
+ q^{|\partial A|}z^{|A|},\qquad
+ Z_N=e^{3KV}\Phi_N(1).
+ \tag{6}
+\]
+A site in \(A\) has spin \(-1\). The boundary \(\partial A\) consists of bonds with just one end in \(A\), so each such bond loses \(2K\) from the all-plus exponent \(3KV\). Here \(N\ge3\) is arbitrary. To recover (3) use \(N=L\).
+
+Expand the angular products at a fixed selection of occupied sites. The two ends of a bond carry opposite frequencies \(2^b\) and \(-2^b\), each usable at most once. If \(\sum_b c_b 2^b=0\) with \(c_b\in\{-1,0,1\}\), the lowest nonzero place would give an odd integer after division by its power of two. Thus the angular mean keeps precisely independent matches on every bond. Two occupied ends give \(q^2+s^2=1\), a single occupied end gives \(q\), and empty ends give 1. This includes all three seams. The denominator in (3) is \(2\pi\Phi_L(z)\). A minus sign on the occupied choice at zero inserts that spin. By translation invariance the quotient is
+\[
+ M_N(z)=1-\frac{2z\Phi_N'(z)}{V\Phi_N(z)}.
+ \tag{7}
+\]
+
+We prove the Lee--Yang circle property to specify exactly the result used. Assign distinct variables to both ends of each bond. Its polynomial \(1+q(a+b)+ab\) does not vanish for \(|a|,|b|<1\), since
+\[
+ |1+qa|^2-|q+a|^2=(1-q^2)(1-|a|^2)\ge0,\qquad 1+qa\ne0.
+\]
+Multiplication preserves nonvanishing. At one site merge two variables by replacing \(A+Ba+Cb+Dab\) by \(A+Dz\). For other variables fixed in the open unit disk, the diagonal \(A+(B+C)t+Dt^2\) has no roots of modulus below one. Thus \(A\ne0\). For \(D\ne0\) the root product gives \(|A/D|\ge1\). Hence \(|D|\le|A|\), trivially so if \(D=0\). The replacement therefore preserves nonvanishing and keeps just the choices using neither or both variables. Repetition enforces equal occupation of all ends at a site. Taking all site variables equal gives (6). Complementation gives \(\Phi_N(z)=z^V\Phi_N(1/z)\). All roots \(\zeta\), counted with multiplicity, lie on the unit circle. None equals 1.
+
+Let \(\langle\cdot\rangle_N\) denote the mean over those \(V\) roots, and \(\mu_{N,k}=\langle\operatorname{Re}\zeta^k\rangle_N\). From (7) and conjugation symmetry, for \(|z|<1\)
+\[
+ M_N(z)=\left\langle\frac{\zeta+z}{\zeta-z}\right\rangle_N
+       =1+2\sum_{k\ge1}\mu_{N,k}z^k.
+ \tag{8}
+\]
+Its real part is positive. For real \(0\le r<1\), writing \(P_r(\theta)=(1-r^2)/|1-r e^{i\theta}|^2\), we also have
+\[
+ 0\le\langle P_r(\arg\zeta)\rangle_N=M_N(r)\le1.
+ \tag{9}
+\]
+The upper bound follows from the nonnegative polynomial coefficients in (7). Unit-circle roots alone would not give this upper bound.
+\subhead{3. Positive kernels}
+Define the Fejér polynomials and their weighted averages for \(m,n\ge1\) by
+\[
+ \begin{aligned}
+ F_m(\theta)&=\frac1m\left|\sum_{j=0}^{m-1}e^{ij\theta}\right|^2,\qquad
+ h_{n,k}=\frac{(n-k)(n+1-k)}{n(n+1)},\\
+ H_n(\theta)&=\sum_{m=1}^n\frac{2m}{n(n+1)}F_m(\theta)
+  =1+2\sum_{k=1}^{n-1}h_{n,k}\cos(k\theta).
+ \end{aligned}
+ \tag{10}
+\]
+Indeed the complex Fourier coefficients of \(F_m\) are \((1-|k|/m)_+\). The expression with the coefficient at frequency \(k\) multiplied by \(\rho^{|k|}\) will carry a superscript \((\rho)\), \(0\le\rho\le1\). For \(\rho<1\) this is circular convolution with \(P_\rho\) in normalized measure, by the geometric series. It preserves positivity and takes \(P_a\) to \(P_{\rho a}\).
+
+
+\newpage
+\fontsize{11.8}{15.2}\selectfont
+\pdfbookmark[1]{A bound uniform in volume}{sec3}
+\topic{A bound uniform in volume}
+For \(m\ge2\) put \(a=1-2/m\) and \(d=|1-e^{i\theta}|\). The bounds \(F_m\le m\) and \(d^2 F_m\le4/m\) give
+\[
+ F_m/P_a\le\frac{m(1-a)^2+4a/m}{1-a^2}=2.
+\]
+Consequently, by (9), \(\langle F_m^{(\rho)}\rangle_N\le2\) for all \(\rho\), including 1. For \(m=1\) the mean is 1. In particular
+\[
+ 0\le B_{N,n}(\rho):=\langle H_n^{(\rho)}(\arg\zeta)\rangle_N\le2.
+ \tag{11}
+\]
+
+Using (8) at the strictly interior radius \(r_n\), orthogonality of cosines shows that (3) gives \(B_{L,n}(1)\). The factors \(r_n^{-k}\) cancel the damping exactly. Even \(W_n\) is nonnegative. Indeed, a sequence \(a_k\) vanishing for \(k\ge n\) gives
+\[
+ a_0+2\sum_{k=1}^{n-1}a_k\cos(kt)
+ =\sum_{m=1}^n m(a_{m-1}-2a_m+a_{m+1}) F_m(t)
+\]
+by differencing. Use \(a_k=h_{n,k}r_n^{-k}\) for \(0\le k<n\). For \(1\le m\le n\), put \(j=n-m,\ \delta=1/(2n)\). Multiplying the second difference by \(n(n+1)r_n^{m+1}\) gives
+\(2-4(j+1)\delta+(j+1)(j+2)\delta^2\ge0\).
+Thus (3) is a nonnegative average of a positive real part. The inner products in (2) can have substantial complex cancellation.
+\subhead{4. Summing at zero physical field}
+Write \(w_n=3/[2(n-1)(n+2)]\). For \(m\ge2\) the total weight of \(F_m\) in the \(w_n\)-weighted kernels is
+\[
+ \sum_{n=m}^\infty w_n\frac{2m}{n(n+1)}
+ =\sum_{n=m}^\infty\frac{3m}{(n-1)n(n+1)(n+2)}=\frac1{m^2-1}.
+\]
+For \(k\ge1\),
+\[
+ 2\sum_{m=k+1}^\infty\frac{1-k/m}{m^2-1}=\frac1k .
+ \tag{12}
+\]
+For example the sums of \(1/(m^2-1)\) and \(1/[m(m^2-1)]\) over this range are \((1/k+1/(k+1))/2\) and \(1/[2k(k+1)]\). It follows for \(0\le\rho<1\) that
+\[
+ \begin{aligned}
+ \sum_{n=2}^\infty w_n(1-B_{N,n}(\rho))
+ &=-\sum_{k\ge1}\frac{\rho^k\mu_{N,k}}{k}
+ =\frac{\log\Phi_N(\rho)}{V}.
+ \end{aligned}
+ \tag{13}
+\]
+Reordering is justified by (12) with absolute values bounded by the sum of \(\rho^k/k\). The last equality uses \(\Phi_N(0)=1\), its linear factorization, and the real logarithm of the modulus. There is no choice of a logarithm across the circle.
+
+The point of (11) is that it gives a summable majorant \(w_n\) \textbf{independent of \(N,K,\rho\)} even at \(\rho=1\). Take \(\rho\uparrow1\) in (13) by finite truncation and the common tail bound. Since \(\Phi_N(1)>0\),
+\[
+ p_N^{\rm tor}(K)=3K+\sum_{n=2}^\infty w_n(1-B_{N,n}(1)),
+ \qquad \sum_{n>M}w_n=T_M .
+ \tag{14}
+\]
+The tail identity follows from \(w_n=\tfrac12(1/(n-1)-1/(n+2))\). This step evaluates the zero-field endpoint even when zeros can approach it as the volume grows.
+\newpage
+\fontsize{10.9}{13.1}\selectfont
+\pdfbookmark[1]{5. Exact stabilization}{sec5}
+\topic{5. Exact stabilization}
+For \(1\le k<N\), the number \(\mu_{N,k}\) is independent of \(N\) among tori with \(N\ge3\) and \(N>k\). We include the argument because mere convergence of local expansions inside the disk would leave a boundary question.
+
+Temporarily give each site a separate variable \(z_v\) in (6). In the formal logarithm the coefficient of a monomial supported on a set \(A\) only uses the polynomial with all variables outside \(A\) set to zero. This restricted polynomial is
+\[
+ \sum_{C\subseteq A} u^{3|C|-e(C)}\prod_{v\in C}z_v ,
+ \tag{15}
+\]
+where \(e(C)\) counts internal bonds. This follows from \(|\partial C|=6|C|-2e(C)\). If \(A\) is disconnected the restricted polynomial factors over the components. Its logarithm is a sum, so a monomial with this whole support has coefficient zero. A monomial of total degree \(k\) uses at most \(k\) sites. Its coefficient depends only on the induced graph and the multiplicities and has degree at most \(3k\) in \(u\).
+
+The coefficient of degree \(k\) in the common-variable logarithm divided by \(V\) equals the sum of these coefficients over supports containing zero, each divided by the size of its support. This follows by giving each site of a support the same share and using translations. A connected support of size \(s\le k<N\) containing zero lifts uniquely to a connected subset of \(\mathbb Z^3\) rooted at zero. Lift a spanning tree using the unique signed unit steps (\(N\ge3\)). Each extra edge closes a path of length at most \(s\) including itself, too short for nonzero winding. Conversely a connected set of \(s\) sites in the infinite lattice projects injectively since tree distances are at most \(s-1\). A new adjacency would give a closed path modulo \(N\) of length at most \(s\), so must already be an adjacency upstairs. These operations preserve multiplicities, induced edges and the distinguished site, and are inverse. No counting of orbits or division by a presumed orbit size is needed.
+
+By (8), \(\mu_{N,k}\) is \(-k\) times that per-site logarithm coefficient. Thus \(B_{N,n}(1)=B_n\) for \(2\le n\le N\). In particular (3) computes the \textbf{exact bulk moment average} at each index. Larger tori give exactly the same value. This proof of locality does not require enumerating connected graphs in (1)--(3).
+
+Now (14) gives \(|p_N^{\rm tor}-S_N|\le T_N\). The sum of the uniform majorants is \(11/12\), proving (1) and (4) and also
+\[
+ |p_N^{\rm tor}-p_3|\le 2T_N.
+ \tag{16}
+\]
+Deleting all wraps changes log partition function by at most \(3KN^2\) by comparing the weights of each spin choice. Free cubes have the same limit. More generally changing \(o(N^3)\) bounded bonds has no effect on the limit. All three lengths tend to infinity here.
+\subhead{6. Checks and scope}
+For the first two moments the coefficients of \(z,z^2\) in (6) are \(Vu^3\) and \((\binom{V}{2}-3V)u^6+3Vu^5\). Subtraction of half the square of the linear term in the logarithm gives \(\mu_{N,1}=-u^3,\ \mu_{N,2}=7u^6-6u^5\). Equations (10) and (14) yield (5).
+
+At \(K=0\) we have \(\Phi_N=(1+z)^V\), so \(B_n=H_n(\pi)=2\lceil n/2\rceil/[n(n+1)]\) and (13)--(14) give \(p_3(0)=\log 2\). At \(q=0\) a connected torus has \(\Phi_N=1+z^V\), so \(B_n=1\) for \(N=n+1\). By the uniform majorant, \(p_3(K)-3K\to0\) at low temperature. The two aligned states do not add a residual entropy density.
+
+For finite directional couplings \(K_d\ge0\), replace \(q\) by \(q_d=e^{-2K_d}\) and \(s\) by \(\sqrt{1-q_d^2}\) in each direction in (2). In (6) use the product of the disagreement weights, in (15) use \(\prod_d \exp[-4K_d(|C|-e_d(C))]\) with \(e_d(C)\) the number of internal bonds in direction \(d\), and replace \(3K\) by \(\sum_d K_d\). Every argument above respects the direction labels. This proves permutation symmetry for the pressure. At \(K_3=0\) the third direction has \(q_3=1\), and the physical sum factors into independent square planes. With only \(K_1\) nonzero it factors into rings, each with partition function \((2\cosh K_1)^N(1+\tanh^N K_1)\) by the two possible even edge sets. Convexity in the couplings follows from the finite log sum of exponentials and passage to the limit.
+
+Uniform approximation on the real axis does not justify taking temperature derivatives of the infinite sum. The transition coupling, its thermal behavior and differential finiteness remain separate questions.
+\newpage
+\fontsize{11.25}{14.2}\selectfont
+\pdfbookmark[1]{7. A smaller frequency range}{sec7}
+\topic{7. A smaller frequency range}
+The inner integral in (3) uses a bit for each of \(3L^3\) bonds. A much smaller frequency range suffices if one also changes how the division in (3) is evaluated. The resulting finite arithmetic formula still has a high cost.
+
+Let \(E=3L^3,\ h=3(n-1)\). Choose the least prime \(p>E\), \(R=hp+1\). In (2) replace each occurrence of the frequency \(2^b\) by
+\[
+ \omega_b=\sum_{j=0}^{h} \big((b+1)^j\bmod p\big)R^j .
+ \tag{17}
+\]
+Write \(A(z)\) and \(C(z)\) for the modified denominator and numerator of (3), both now divided by \(2\pi\). Replace the ratio by the polynomial
+\[
+ U(z)=C(z)\sum_{j=0}^{n-1}(1-A(z))^j .
+ \tag{18}
+\]
+The real part of \(U\) in (3) gives the same integral. Positivity of the pointwise integrand in (3) need not persist in this alternative.
+
+Indeed a term of degree at most \(n-1\) in \(z\) uses at most \(h\) outgoing and \(h\) incoming waves. Equality between the sums of their frequencies forces equal digit sums with no carries, hence equal lengths by the zeroth digit, and equal power sums through degree \(h\) modulo \(p\). For a list of length \(l\le h<p\), the power sums \(s_j\) through \(l\) determine its multiset in the field. To see this, multiply the logarithmic derivative of \(\prod_i(1+a_i t)\) by the product and compare coefficients. Its elementary symmetric functions obey \(j e_j=\sum_{k=1}^j(-1)^{k-1}e_{j-k}s_k\) with \(e_0=1\). Division is valid. The resulting monic polynomial with those roots determines the list with multiplicities, and \(1\le b+1\le E<p\). Thus the outgoing and incoming sets match exactly. The first \(n\) coefficients of \(A,C\) agree with the original angular means. Since \(A(0)=1\), (18) agrees with (7) through degree \(n-1\). Orthogonality with \(W_n\) ignores the rest. Directly dividing the modified polynomials on the circle would require an additional zero-free proof and is unnecessary.
+
+For a finite evaluation, take the inner means on \(1+E R^{h+1}\) equally spaced angles and the outer mean on \(1+nL^3+n\) equally spaced angles, starting at zero. For the inner means the absolute frequency is at most \(E R^{h+1}\), since either sign occurs at most once per bond. The outer polynomial has degree at most \(nL^3\) before multiplication by \(W_n\). In each case the geometric sum kills every nonzero frequency present. This gives an exact finite expression using roots of unity.
+
+For a bound on the grid size it suffices that \(p\le4E^2\). In \(\binom{4E^2}{2E^2}\) the valuation at any prime counts differences of factorial valuations, at most one per prime power up to \(4E^2\). If all prime factors were at most \(E\), the binomial would be at most \((4E^2)^E\). Yet \(\binom{2a}a=\prod_{j=1}^a(1+a/j)\ge2^a\), and \(2^{2E^2}>(4E^2)^E\) for \(E\ge3\). This proves the assertion. Consequently (17)--(18) need at most \(\exp(O(n\log n))\) angular samples including the outer grid, compared with \(\exp(O(n^3))\) for direct full-band inner quadrature. This counts exact samples. It does not bound floating-point loss of precision.
+
+\subhead{What the sample count means}
+Take \(n=2\). Here \(L=3,\ E=81,\ h=3,\ p=83\) and \(R=250\). The sufficient inner grid above has
+\[
+ 1+81\cdot250^4=316\,406\,250\,001
+\]
+points, and the outer grid has 57. For comparison the full binary range allows a grid of \(2^{81}\) inner angles. With either inner grid use (18) before sampling the outer angle. This gives \(B_2\) in (5). At this order counting one flipped spin is far simpler.
+\newpage
+\fontsize{10.85}{13.1}\selectfont
+\pdfbookmark[1]{8. What the tail measures}{sec8}
+\topic{8. What the tail measures}
+There is a useful additional interpretation of the same polynomials. Let \(p(K,H)\) be the bulk pressure with the exponent augmented by a real uniform field \(H\sum_v\sigma_v\), and \(m_+(K)=\partial_{H+}p(K,0)\). Then
+\[
+ \boxed{\displaystyle \lim_{n\to\infty}B_n(K)=m_+(K),\qquad
+ \lim_{M\to\infty}\frac{p_3(K)-S_M(K)}{T_M}=1-m_+(K).}
+ \tag{19}
+\]
+This is a pointwise assertion in \(K\), without a claim about the rate in (19).
+
+For \(H>0\), (6) gives the finite pressure \(3K+H+V^{-1}\log\Phi_N(e^{-2H})\), whose derivative is (7) at \(z=e^{-2H}\). By (8), (13) and stabilization, these pressures and their first derivatives converge uniformly on compact positive field intervals, with derivative limit
+\[
+ \mathcal M(r)=1+2\sum_{k\ge1}\mu_k r^k,\quad r=e^{-2H},
+\]
+where \(\mu_k\) denotes the stabilized moment for this proof. Indeed the coefficient tails are bounded by geometric tails there. Passing through the fundamental theorem of calculus gives the derivative. At zero field the pressures are continuous by the uniform 1-Lipschitz bound from the spin weights. The limit is convex and even by the finite sums. Hence \(\lim_{r\uparrow1}\mathcal M(r)=m_+(K)\), for instance by squeezing slopes of secants with positive endpoints. Taking zero field first at finite volume gives magnetization zero by spin flip.
+
+We prove the passage from radial means to (10), since an arbitrary summability change at the circle would be unjustified. For each \(n\ge2\) use the root measure of the torus of side \(N=n^2\), denoted by \(\nu_n\) on \(-\pi\le\theta\le\pi\). It gives the exact \(B_n\). For any fixed \(a>0\),
+\[
+ \int P_{\exp(-a/n)}\,d\nu_n\ \longrightarrow\ m_+(K)
+\]
+by the preceding limit and the tail bound \(4e^{-a n}/(1-e^{-a/n})\) from (8). For normalized uniform angle measure \(d\lambda\) the same integral is 1. Put \(y=n^2|1-e^{i\theta}|^2,\ x=(1+y)^{-1}\). Then
+\[
+ \frac{P_{\exp(-a/n)}(\theta)}{nx}
+ =\frac{2n\sinh(a/n)(1+y)}{y+2n^2(\cosh(a/n)-1)}
+ \ \longrightarrow\ \frac{2a}{1+(a^2-1)x}
+\]
+uniformly as a function of \(x\in[0,1]\) by continuity of the rational expressions after multiplication by \(x\). At \(a=1\) this bounds the masses of \(nx\,d\nu_n\) and \(nx\,d\lambda\) uniformly. Thus
+\[
+ \int f(x)\,nx\, (d\nu_n-m_+(K)d\lambda)\longrightarrow0
+ \tag{20}
+\]
+for \(f(x)=1/(1+c x)\) with \(c>-1\), and hence for any continuous \(f\) on \([0,1]\). Indeed finite differences in \(c\) at zero converge uniformly to the derivatives \((-1)^j j! x^j\), giving all polynomials in the uniform closure of the span. For completeness the Bernstein polynomials of a continuous \(f\) approximate it uniformly, since the binomial proportion has mean \(x\) and variance at most \(1/(4l)\) at degree \(l\). Separate deviations larger than a fixed \(\epsilon\) using the variance bound and use uniform continuity on the rest.
+
+Finally, interpreting the quotients at \(y=0\) by continuity,
+\[
+ \frac{H_n(\theta)}{nx}
+ =\frac{4n}{n+1}\frac{1+y}{y}
+ \left(1-\frac1n\sum_{j=1}^n\cos(j\theta)\right)
+ \ \longrightarrow\ \frac{4(1+y)}{y}
+ \left(1-\frac{\sin\sqrt y}{\sqrt y}\right).
+\]
+The limiting function of \(x\) extends continuously with values \(2/3\) at \(y=0\) and 4 at infinity. Convergence is uniform over the angles. On bounded \(y\), \(n|\theta|=2n\arcsin(\sqrt y/(2n))\), so \(n|\theta|/\sqrt y\to1\) uniformly. Use the continuous function \((1-\cos v)/v^2\) at zero to obtain uniform Riemann sums after dividing by \(y\). For large \(y\) the absolute cosine average is at most \(2/\sqrt y\) by the geometric sum. The limiting sine quotient is at most \(1/\sqrt y\) in absolute value. Apply (20) and use \(\int H_n\,d\lambda=1\). This gives the first limit in (19), and the second is the corresponding weighted tail average from (1). This identifies a phase-sensitive quantity without assuming the location or nature of any transition.
+
+\newpage
+\fontsize{11.05}{13.8}\selectfont
+\pdfbookmark[1]{9. High-field coefficients and checks}{sec9}
+\topic{9. High-field coefficients and checks}
+For a positive reduced field \(H\), set \(z=e^{-2H}\) and write
+\[
+ p(K,H)=H+3K+\sum_{k\ge1}a_k(K)z^k .
+\]
+These are the usual high-field polynomials in \(u=e^{-4K}\). By (13) and stabilization, \(a_k=-\mu_k/k\). Substituting in (10) gives
+\[
+ B_n=1-2\sum_{k=1}^{n-1}k\,h_{n,k}\,a_k.
+\]
+The difference \(S_M-3K\) is the third-order Ces\`aro mean of the correction at zero field, with index \(M-1\).
+\panel{\[
+ S_M(K)=3K+\sum_{k=1}^{M-1}c_{M,k}\,a_k(K),\qquad
+ c_{M,k}=\frac{\binom{M+2-k}{3}}{\binom{M+2}{3}} .
+\]}
+Indeed \(c_{k,k}=0\) and for \(M>k\ge1\),
+\[
+ c_{M,k}-c_{M-1,k}=
+ \frac{3k(M-k)(M+1-k)}{(M-1)M(M+1)(M+2)}
+ =2k\,w_M h_{M,k}.
+\]
+This finite difference proves the identity by telescoping. Convergence at \(z=1\) comes separately from the uniform estimate (4).
+
+\subhead{A check on the pressure normalization}
+Set \(t=\tanh K\). Expanding each bond as \(\cosh K(1+t\sigma_i\sigma_j)\) and summing the spins gives \(Z_N=2^V(\cosh K)^{3V}\sum_{G\ {\rm even}}t^{|G|}\), where all vertex degrees in \(G\) are even. For \(N\ge8\), cycles shorter than eight lift to the cubic lattice. Per site there are three squares, six \(1\times2\) rectangles and 16 other hexagons. Each of the latter spans a unit cube and omits one vertex of each parity. For both adjacent and opposite omissions the six vertices left have a unique six-cycle.
+
+Every even graph decomposes into simple cycles. Thus the sum is at most \(\prod_C(1+t^{|C|})\) over all simple cycles. There are at most \(6\cdot5^{j-1}\) cycles of length \(j\) per site. Lengths \(j\ge8\) therefore add \(O(t^8)\) to the logarithm per site as \(t\downarrow0\). For a lower bound keep only vertex-disjoint short cycles. Allowing one more short cycle of length \(j\) multiplies this sum by \(1+t^j P\), where \(P\) is the probability its vertices are unused under the previous normalized weights. Each of the boundedly many conflicting cycles has probability at most \(t^4\) by deletion. Hence \(P=1-O(t^4)\) uniformly, giving the same expansion after taking logs and the limit,
+\[
+ p_3(K)-\log 2-3\log\cosh K=3t^4+22t^6+O(t^8).
+\]
+The first low-temperature defects, a single flipped spin and a neighboring pair, break six and ten bonds. Their formal contributions to \(p_3(K)-3K\) are \(u^3+3u^5\).
+
+\subhead{Context and scope}
+The use of Lee--Yang zero moments has a long history. The argument here combines an explicit angular evaluation, finite stabilization and an error bound at zero field. We make no claim of priority.
+
+{\small
+\textbf{Lee and Yang (1952).} Field zeros and cluster coefficients, \emph{Physical Review} 87, 410, Theorem 3 and equations (23)--(26), (38)--(40). \href{https://doi.org/10.1103/PhysRev.87.410}{\color{sea}doi:10.1103/PhysRev.87.410}.
+
+\textbf{Butera and Pernici (2015).} High-field polynomial conventions, section II, equations (1)--(2) and Appendix A0. \href{https://arxiv.org/abs/1510.06172v1}{\color{sea}arXiv:1510.06172v1}.
+
+\textbf{NIST Digital Library of Mathematical Functions.} Ces\`aro summability of order three, \href{https://dlmf.nist.gov/1.15.E7}{\color{sea}equation (1.15.7)}.
+}
+\end{document}

@@ -1,0 +1,108 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [2/25] Built Cubic.Base (47s)
+✔ [3/25] Built Cubic.LocalSpin (19s)
+✔ [4/25] Built Cubic.Disk (20s)
+✔ [5/25] Built Cubic.Physical (22s)
+✔ [6/25] Built Cubic.Cesaro (23s)
+✔ [7/25] Built Cubic.Angle (20s)
+✔ [8/25] Built Cubic.FilterFourier (20s)
+✔ [9/25] Built Cubic.Roots (18s)
+✔ [10/25] Built Cubic.Local (19s)
+✔ [11/25] Built Cubic.PolynomialSeries (19s)
+✔ [12/25] Built Cubic.Field (19s)
+✔ [13/25] Built Cubic.Moments (18s)
+✔ [14/25] Built Cubic.FilterFejer (21s)
+✔ [15/25] Built Cubic.Filter (16s)
+✔ [16/25] Built Cubic.FirstTermsSpin (20s)
+✔ [17/25] Built Cubic.Finite (19s)
+✔ [18/25] Built Cubic.Kernel (21s)
+✔ [19/25] Built Cubic.Polynomial (18s)
+✔ [20/25] Built Cubic.Endpoint (19s)
+✔ [21/25] Built Cubic.Pressure (29s)
+✔ [22/25] Built Cubic.Free (21s)
+✔ [23/25] Built Cubic.FirstTerms (23s)
+✔ [24/25] Built Cubic (27s)
+Build completed successfully (25 jobs).
+No flagged terms in the Lean sources.
+Cubic.periodicPressure (K : ℝ) (N : ℕ) : ℝ
+Cubic.spinSum (N : ℕ) [NeZero N] (K : ℝ) : ℝ
+Cubic.pressure (K : ℝ) : ℝ
+Cubic.coefficient (K : ℝ) (n : ℕ) : ℝ
+Cubic.pressure_formula (K : ℝ) (hK : 0 ≤ K) :
+  Filter.Tendsto (periodicPressure K) Filter.atTop (nhds (pressure K)) ∧
+    (Summable fun j => |term K j|) ∧
+      (∀ (M : ℕ), 1 ≤ M → |pressure K - approxPressure K M| ≤ tail M) ∧
+        ∀ (N : ℕ), 3 ≤ N → |periodicPressure K N - pressure K| ≤ 2 * tail N
+Cubic.two_angle_limit (K : ℝ) (hK : 0 ≤ K) :
+  Filter.Tendsto (periodicPressure K) Filter.atTop
+    (nhds
+      (3 * K +
+        ∑' (j : ℕ),
+          3 / (2 * (↑(j + 2) - 1) * (↑(j + 2) + 2)) * (1 - outer (j + 2) (ratio (j + 3) (Real.exp (-2 * K))))))
+Cubic.angular_sign (K : ℝ) (hK : 0 ≤ K) (n : ℕ) (hn : 2 ≤ n) (t : ℝ) :
+  have z := ↑(radius n) * Complex.exp (Complex.I * ↑t);
+  have q := Real.exp (-2 * K);
+  innerAngle (n + 1) q z false ≠ 0 ∧ 0 ≤ kernel n t * (ratio (n + 1) q z).re
+Cubic.polynomial_degree (n : ℕ) (hn : 2 ≤ n) :
+  ∃ P, P.natDegree ≤ 3 * (n - 1) ∧ ∀ (K : ℝ), 0 ≤ K → Polynomial.eval (Real.exp (-4 * K)) P = coefficient K n
+Cubic.coefficient_bound {K : ℝ} (hK : 0 ≤ K) {n : ℕ} (hn : 2 ≤ n) : coefficient K n ∈ Set.Icc 0 2
+Cubic.uniform_series : TendstoUniformlyOn (fun M K => approxPressure K M) pressure Filter.atTop (Set.Ici 0)
+Cubic.uniform_absolute :
+  TendstoUniformlyOn (fun m K => ∑ j ∈ Finset.range m, |term K j|) (fun K => ∑' (j : ℕ), |term K j|) Filter.atTop
+    (Set.Ici 0)
+Cubic.first_terms (K : ℝ) (hK : 0 ≤ K) :
+  have u := Real.exp (-4 * K);
+  coefficient K 2 = 1 - 2 / 3 * u ^ 3 ∧
+    coefficient K 3 = 1 - u ^ 3 - 2 * u ^ 5 + 7 / 3 * u ^ 6 ∧
+      approxPressure K 3 = 3 * K + 2 / 5 * u ^ 3 + 3 / 10 * u ^ 5 - 7 / 20 * u ^ 6
+Cubic.free_periodic_bound {K : ℝ} (hK : 0 ≤ K) {N : ℕ} (hN : 3 ≤ N) :
+  |freePressure K N - periodicPressure K N| ≤ 3 * K / ↑N
+Cubic.free_limit (K : ℝ) (hK : 0 ≤ K) : Filter.Tendsto (freePressure K) Filter.atTop (nhds (pressure K))
+'Cubic.spinSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.periodic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.marked_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.mag_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.phi_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.spectrum_of_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.has_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spectrum.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spectrum.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spectrum.moments_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Spectrum.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.has_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.FilterProof.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.FilterProof.triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.filter_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.angular_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.damped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.cesaro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.w_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.tendsto_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Locality.expect_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.Locality.order_mag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.local_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.torus_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.torus_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.series_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.uniform_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.pressure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.coefficient_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.pressure_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.two_angle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.angular_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.polynomial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.uniform_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.First.first_two_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.first_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.wrapping_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.free_periodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.free_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
