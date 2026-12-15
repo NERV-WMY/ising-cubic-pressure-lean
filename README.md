@@ -43,7 +43,7 @@ p_3(K)={}&3K+\sum_{n=2}^{\infty}
 \Biggl\{1-\frac{1}{2\pi}\int_0^{2\pi}\\
 &\quad\left[1+2\sum_{k=1}^{n-1}
 \frac{(n-k)(n+1-k)}{n(n+1)}r_n^{-k}\cos(kt)\right]\\
-&\quad{}\times\operatorname{Re}\!\left(
+&\quad{}\times\mathrm{Re}\!\left(
 \frac{\displaystyle\int_0^{2\pi}(1-zD_0(\theta))
  \prod_{v\in T_n\setminus\{0\}}(1+zD_v(\theta))\,d\theta}
 {\displaystyle\int_0^{2\pi}
